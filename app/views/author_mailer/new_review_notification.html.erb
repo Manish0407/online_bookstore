@@ -1,0 +1,17 @@
+<h1>New Review for "<%= @book.title %>"</h1>
+
+<p>Hello <%= @author.name %>,</p>
+
+<p>Your book "<strong><%= @book.title %></strong>" has a new review:</p>
+
+<p>
+  <strong>Reviewer:</strong> <%= @reviewer.email %> <br>
+  <strong>Rating:</strong> <%= @review.rating %>/5 <br>
+  <strong>Comment:</strong> <%= @review.review %>
+</p>
+
+<p>
+  You can view the book <%= link_to "here", book_url(@book) %>.
+</p>
+
+<p>Thanks,<br>Bookstore Team</p>

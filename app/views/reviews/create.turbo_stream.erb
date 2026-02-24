@@ -1,0 +1,14 @@
+<%= turbo_stream.append "reviews",
+      partial: "reviews/review",
+      locals: { review: @review } %>
+
+<%= turbo_stream.replace "average_rating" do %>
+  <h3 id="average_rating">
+    Average Rating:
+    <%= @book.average_rating %>
+  </h3>
+<% end %>
+
+<%= turbo_stream.replace "review_form" do %>
+  <%= render "reviews/form", book: @book, review: Review.new %>
+<% end %>

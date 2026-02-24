@@ -1,0 +1,24 @@
+<div class="pagination">
+
+  <% query_params = request.query_parameters.symbolize_keys %>
+
+  <% if page > 1 %>
+    <%= link_to "Prev", url_for(query_params.merge(page: page - 1)) %>
+  <% end %>
+
+  <% window_start = [page - 2, 1].max %>
+  <% window_end   = [page + 2, total_pages].min %>
+
+  <% (window_start..window_end).each do |p| %>
+    <% if p == page %>
+      <strong><%= p %></strong>
+    <% else %>
+      <%= link_to p, url_for(query_params.merge(page: p)) %>
+    <% end %>
+  <% end %>
+
+  <% if page < total_pages %>
+    <%= link_to "Next", url_for(query_params.merge(page: page + 1)) %>
+  <% end %>
+
+</div>

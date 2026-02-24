@@ -1,11 +1,8 @@
 class Book < ApplicationRecord
   belongs_to :category
 
-  has_many :book_authors, dependent: :destroy
-  has_many :authors, through: :book_authors
-
-  has_many :book_tags, dependent: :destroy
-  has_many :tags, through: :book_tags
+  has_and_belongs_to_many :authors, join_table: :book_authors
+  has_and_belongs_to_many :tags, join_table: :book_tags
 
   has_many :reviews, dependent: :destroy
 
@@ -14,6 +11,7 @@ class Book < ApplicationRecord
   validates :title, presence: true
   validates :price, presence: true,
                     numericality: { greater_than_or_equal_to: 0 }
+  
 
   def average_rating
     reviews.average(:rating)&.round(2)

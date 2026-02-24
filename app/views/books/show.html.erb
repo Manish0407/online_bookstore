@@ -1,0 +1,59 @@
+<div class="book-show-container">
+
+  <div class="book-show-card">
+
+    <div class="book-show-image">
+      <% if @book.cover_photo.attached? %>
+        <%= image_tag @book.cover_photo.variant(resize_to_limit: [300, 400]) %>
+      <% else %>
+        <div class="placeholder-large">No Cover</div>
+      <% end %>
+    </div>
+
+    <div class="book-show-content">
+      <h1 class="book-title"><%= @book.title %></h1>
+
+      <p><strong>Category:</strong> <%= @book.category.name %></p>
+
+      <p>
+        <strong>Authors:</strong>
+        <%= @book.authors.map(&:name).join(", ") %>
+      </p>
+
+      <div class="tags">
+        <strong>Tags:</strong>
+        <% @book.tags.each do |tag| %>
+          <%= link_to tag.name, books_path(tag: tag.name), class: "tag" %>
+        <% end %>
+      </div>
+
+      <p class="description"><%= @book.description %></p>
+
+      <p class="price">₹<%= @book.price %></p>
+
+      <h3 id="average_rating">
+        Average Rating:
+        <%= @book.average_rating || "No ratings yet" %>
+      </h3>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <%= turbo_stream_from @book %>
+
+  <% if user_signed_in? %>
+    <h3>Add Review</h3>
+    <div id="review_form">
+      <%= render "reviews/form", book: @book, review: Review.new %>
+    </div>
+  <% else %>
+    <p>Please <%= link_to "login", new_user_session_path %> to add a review.</p>
+  <% end %>
+  
+  <h2>Reviews</h2>
+  <div id="reviews">
+    <%= render @book.reviews %>
+  </div>
+</div>

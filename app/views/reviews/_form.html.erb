@@ -1,0 +1,31 @@
+<%= form_with model: [book, review], data: { turbo_stream: true } do |f| %>
+  <div>
+    <label>Rating:</label>
+
+    <div id="star-rating">
+      <% 5.times do |i| %>
+        <% value = i + 1 %>
+        <span class="star <%= "selected" if review.rating.to_i >= value %>" data-value="<%= value %>">&#9733;</span>
+      <% end %>
+    </div>
+    <%= f.hidden_field :rating, id: "rating_input", value: review.rating %>
+  </div>
+
+  <div>
+    <%= f.label :review %>
+    <%= f.text_area :review %>
+  </div>
+
+  <%= f.submit "Submit Review" %>
+<% end %>
+
+<% if review.errors.any? %>
+  <div class="error-messages" id="review-errors">
+    <h4><%= pluralize(review.errors.count, "error") %> prevented this review from being saved:</h4>
+    <ul>
+      <% review.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

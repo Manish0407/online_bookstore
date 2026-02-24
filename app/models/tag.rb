@@ -1,6 +1,5 @@
 class Tag < ApplicationRecord
-  has_many :book_tags, dependent: :destroy
-  has_many :books, through: :book_tags
+  has_and_belongs_to_many :books, join_table: :book_tags
 
   before_validation :normalize_name
 
