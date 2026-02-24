@@ -1,5 +1,6 @@
 FactoryBot.define do
   factory :author do
-    name { "MyString" }
+    sequence(:name)  { |n| "Author #{n}" }
+    sequence(:email) { |n| "author#{n}@example.com" }
   end
 end

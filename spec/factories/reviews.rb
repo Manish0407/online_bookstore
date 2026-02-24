@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :review do
-    user { nil }
-    book { nil }
-    rating { 1 }
-    review { "MyText" }
+    rating { 5 }
+    review { "Great book!" }
+    association :book
+    association :user
   end
 end
