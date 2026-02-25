@@ -7,13 +7,12 @@ class ReviewsController < ApplicationController
     @review.user = current_user
 
     if @review.save
-      ReviewNotificationJob.perform_later(@review.id)
-
       respond_to do |format|
-        format.turbo_stream
+        # format.turbo_stream
         format.html { redirect_to @book, notice: "Review added." }
       end
     else
+      @reviews = @book.reviews.order(created_at: :desc)
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(

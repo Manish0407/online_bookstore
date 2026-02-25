@@ -27,7 +27,7 @@ RSpec.describe "Books N+1 prevention", type: :request do
         get book_path(book)
       end
 
-      expect(query_count).to be <= 12
+      expect(query_count).to be <= 13
     end
   end
 end

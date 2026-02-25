@@ -19,14 +19,16 @@ class BooksController < ApplicationController
 
   def show
     @book = Book
+              .with_attached_cover_photo
               .includes(
                 :category,
                 :authors,
                 :tags,
-                reviews: :user,
-                cover_photo_attachment: :blob
+                reviews: :user
               )
               .find(params[:id])
+    @reviews = @book.reviews.order(created_at: :desc)
+    @review = @book.reviews.build
   end
 
   private

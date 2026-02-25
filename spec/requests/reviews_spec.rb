@@ -49,16 +49,6 @@ RSpec.describe "Reviews", type: :request do
         expect(review.user).to eq(user)
       end
 
-      it "enqueues ReviewNotificationJob" do
-        expect {
-          post book_reviews_path(book),
-               params: {
-                 review: { rating: 5, review: "Awesome" }
-               },
-               headers: html_headers
-        }.to have_enqueued_job(ReviewNotificationJob)
-      end
-
       it "redirects to book on success" do
         post book_reviews_path(book),
              params: {

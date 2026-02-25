@@ -82,6 +82,7 @@ end
 
 BookUpsertService.new(books_data).call
 
+# Create some reviews for testing
 users = User.all
 
 Book.find_each do |book|

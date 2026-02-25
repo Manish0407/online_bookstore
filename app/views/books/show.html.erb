@@ -41,8 +41,6 @@
 
   <hr>
 
-  <%= turbo_stream_from @book %>
-
   <% if user_signed_in? %>
     <h3>Add Review</h3>
     <div id="review_form">
@@ -54,6 +52,7 @@
 
   <h2>Reviews</h2>
   <div id="reviews">
-    <%= render @book.reviews.order(created_at: :desc) %>
+    <%= render @reviews %>
   </div>
+  <%= turbo_stream_from @book %>
 </div>
